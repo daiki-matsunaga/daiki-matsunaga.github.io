@@ -29,12 +29,15 @@ img { display: block; max-width: 100%; }
 .skip { position: absolute; left: 1rem; top: -6rem; z-index: 2; padding: .6rem 1rem; background: white; }
 .skip:focus { top: .6rem; }
 
-/* Dotted ruling every 30px, with larger dots on every fifth line. */
+/* Short dashes repeat every 10px. Every fifth rule is 2px thick. */
 body, .cv-section {
-  --fine-dot: radial-gradient(circle at 1.5px 1.5px, var(--grid-fine) .6px, transparent .9px);
-  --heavy-dot: radial-gradient(circle at 1.5px 1.5px, var(--grid-heavy) 1px, transparent 1.25px);
-  background-image: var(--heavy-dot), var(--heavy-dot), var(--fine-dot), var(--fine-dot);
-  background-size: 150px 6px, 6px 150px, 30px 6px, 6px 30px;
+  --grid-dash: 6px;
+  background-image:
+    conic-gradient(at 1px var(--grid-dash), transparent 75%, var(--grid-heavy) 0),
+    conic-gradient(at var(--grid-dash) 1px, transparent 75%, var(--grid-heavy) 0),
+    conic-gradient(at 0.8px var(--grid-dash), transparent 75%, var(--grid-fine) 0),
+    conic-gradient(at var(--grid-dash) 0.8px, transparent 75%, var(--grid-fine) 0);
+  background-size: 150px 10px, 10px 150px, 30px 10px, 10px 30px;
 }
 
 /* Profile */
@@ -141,16 +144,18 @@ summary:hover { color: #365d82; }
 .authors { margin-top: .22rem; }
 .authors strong {
   --marker-color: var(--blue-mark);
+  --marker-height: 30%;
   color: var(--ink);
 }
-.source { margin-top: .1rem; color: #334b62; font-size: .96rem; }
+.source { margin-top: .1rem; color: #24384e; font-size: .96rem; }
 .paper-highlight {
   --marker-color: var(--amber-mark);
+  --marker-height: 46%;
   color: var(--amber-ink);
 }
 .authors strong, .paper-highlight {
   font-weight: 600;
-  background: linear-gradient(to top, var(--marker-color) 46%, transparent 46%);
+  background: linear-gradient(to top, var(--marker-color) var(--marker-height), transparent var(--marker-height));
   padding-inline: .1em;
   box-decoration-break: clone;
 }
