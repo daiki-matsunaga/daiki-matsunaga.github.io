@@ -144,7 +144,7 @@ summary:hover { color: #365d82; }
 .authors { margin-top: .22rem; }
 .authors strong {
   --marker-color: var(--blue-mark);
-  --marker-height: 30%;
+  --marker-height: 22%;
   color: var(--ink);
 }
 .source { margin-top: .1rem; color: #24384e; font-size: .96rem; }
